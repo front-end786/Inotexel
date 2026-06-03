@@ -1,5 +1,5 @@
-.contact-page {
-  min-height: 100vh;
+.contact-section {
+  padding: 4rem 0;
   background: linear-gradient(135deg, #e0e7ff 0%, #f3e8ff 50%, #fce7f3 100%);
 }
 
@@ -213,6 +213,11 @@
 }
 
 @media (max-width: 768px) {
+  .contact-hero {
+    padding: 100px 1rem 2rem;
+    gap: 2rem;
+  }
+
   .contact-hero h1 {
     font-size: 2.5rem;
   }
@@ -224,4 +229,84 @@
   .form-row {
     grid-template-columns: 1fr;
   }
+
+  .contact-form-card {
+    padding: 1.5rem 1rem;
+    border-radius: 20px;
+  }
+
+  .contact-form-card h2 {
+    font-size: 1.5rem;
+  }
+
+  .form-subtitle {
+    margin-bottom: 1.25rem;
+  }
+
+  .contact-form {
+    gap: 1rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-hero {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .contact-form-card {
+    padding: 1.5rem;
+    border-radius: 16px;
+  }
+}
+
+/* ===== Dark Theme Overrides ===== */
+[data-theme="dark"] .contact-section { background: transparent; }
+[data-theme="dark"] .contact-subtitle { color: var(--text-secondary); }
+[data-theme="dark"] .contact-hero h1 { color: var(--text-primary); }
+[data-theme="dark"] .contact-description { color: var(--text-secondary); }
+[data-theme="dark"] .info-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: none;
+}
+[data-theme="dark"] .icon-wrapper {
+  background: rgba(99, 102, 241, 0.1);
+  color: #818cf8;
+}
+[data-theme="dark"] .location-icon {
+  background: rgba(236, 72, 153, 0.1);
+  color: #f472b6;
+}
+[data-theme="dark"] .info-card h3 { color: var(--text-primary); }
+[data-theme="dark"] .info-card p { color: var(--text-secondary); }
+[data-theme="dark"] .contact-form-card h2 { color: var(--text-primary); }
+[data-theme="dark"] .form-subtitle { color: var(--text-secondary); }
+[data-theme="dark"] .form-group label { color: var(--text-secondary); }
+[data-theme="dark"] .form-group input,
+[data-theme="dark"] .form-group select,
+[data-theme="dark"] .form-group textarea {
+  background: rgba(255,255,255,0.04);
+  border-color: rgba(255,255,255,0.08);
+  color: var(--text-primary);
+}
+[data-theme="dark"] .form-group input:focus,
+[data-theme="dark"] .form-group select:focus,
+[data-theme="dark"] .form-group textarea:focus {
+  border-color: rgba(99,102,241,0.6);
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.15);
+}
+[data-theme="dark"] .map-placeholder {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+}
+[data-theme="dark"] .map-credit {
+  background: rgba(255,255,255,0.06);
+  color: var(--text-secondary);
 }

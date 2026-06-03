@@ -1,9 +1,12 @@
 import React from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import ServicesHeroSVG from "../components/ServicesHeroSVG";
+import useReveal from "../hooks/useReveal";
 import "./Services.css";
 
 const Services = () => {
+  useReveal();
   return (
     <div className="services-page">
       <Navbar />
@@ -23,17 +26,13 @@ const Services = () => {
             <button className="btn-secondary">Learn More</button>
           </div>
         </div>
-        <div className="hero-visual">
-          {/* <div className="floating-cube"></div> */}
-          <img
-            src="/images/Container.png"
-            alt="Services Hero"
-            className="services-hero-image"
-          />
+
+        <div className="services-hero-svg">
+          <ServicesHeroSVG />
         </div>
       </section>
 
-      <section className="services-grid">
+      <section className="services-grid reveal">
         <div className="services-container">
           <h2 className="section-title">
             Comprehensive <span className="highlight">Tech Solutions</span>
@@ -138,7 +137,7 @@ const Services = () => {
         </div>
       </section>
 
-      <section className="why-section">
+      <section className="why-section reveal">
         <div className="why-container">
           <h2>Why InoTexel?</h2>
 
@@ -179,7 +178,7 @@ const Services = () => {
         </div>
       </section>
 
-      <section className="testimonial-section">
+      <section className="testimonial-section reveal">
         <div className="testimonial-container">
           <h2>Trusted by innovative teams</h2>
           <div className="testimonial-logos">

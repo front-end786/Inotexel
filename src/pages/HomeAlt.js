@@ -1,9 +1,11 @@
 import React from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import useReveal from "../hooks/useReveal";
 import "./HomeAlt.css";
 
 const HomeAlt = () => {
+  useReveal();
   return (
     <div className="home-alt-page">
       <Navbar />
@@ -25,36 +27,8 @@ const HomeAlt = () => {
         </div>
       </section>
 
-      <section className="effective-section">
-        <div className="effective-container">
-          <p className="section-label">OUR APPROACH</p>
-          <h2>A more effective way to track progress</h2>
 
-          <div className="effective-content">
-            <div className="phone-mockup-large">
-              <div className="phone-screen">
-                <div className="screen-header">
-                  <span>Tasks</span>
-                </div>
-                <div className="task-list">
-                  <div className="task-item">✓ Design</div>
-                  <div className="task-item">✓ Development</div>
-                  <div className="task-item">□ Testing</div>
-                  <div className="task-item">□ Deployment</div>
-                  <div className="task-item">□ Launch</div>
-                </div>
-              </div>
-            </div>
-
-            <div className="decorative-elements">
-              <div className="floating-element plant">🌿</div>
-              <div className="floating-element sphere">⚪</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="features-alt-section">
+      <section className="features-alt-section reveal">
         <div className="features-alt-container">
           <div className="feature-alt-card">
             <div className="feature-alt-icon">📊</div>
@@ -123,7 +97,7 @@ const HomeAlt = () => {
         </div>
       </section> */}
 
-      <section className="testimonials-alt-section">
+      <section className="testimonials-alt-section reveal">
         <div className="testimonials-alt-container">
           <h2>What our users say</h2>
 
@@ -134,7 +108,6 @@ const HomeAlt = () => {
                 is intuitive and the support team is incredibly responsive."
               </p>
               <div className="testimonial-alt-author">
-                <div className="author-alt-avatar"></div>
                 <div>
                   <p className="author-alt-name">Alex Martinez</p>
                   <p className="author-alt-role">Product Manager</p>
@@ -148,7 +121,6 @@ const HomeAlt = () => {
                 has improved dramatically and everyone stays on the same page."
               </p>
               <div className="testimonial-alt-author">
-                <div className="author-alt-avatar"></div>
                 <div>
                   <p className="author-alt-name">Jamie Lee</p>
                   <p className="author-alt-role">Engineering Lead</p>
@@ -162,7 +134,6 @@ const HomeAlt = () => {
                 curve, just straightforward project management that works."
               </p>
               <div className="testimonial-alt-author">
-                <div className="author-alt-avatar"></div>
                 <div>
                   <p className="author-alt-name">Chris Taylor</p>
                   <p className="author-alt-role">Startup Founder</p>

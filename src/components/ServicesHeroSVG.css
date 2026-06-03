@@ -1,0 +1,170 @@
+/* ============================================================
+   SERVICES HERO SVG — animations & layout
+   ============================================================ */
+
+.svh-root {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 600px;
+}
+
+.svh-scene {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.svh-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+/* ── Dashed connection lines ── */
+.svh-dash {
+  animation: dashFlow 3s linear infinite;
+}
+@keyframes dashFlow {
+  to { stroke-dashoffset: -36; }
+}
+
+/* ── Pulse ring on dashboard ── */
+.svh-pulse {
+  animation: svhPulseRing 1.6s ease-out infinite;
+}
+@keyframes svhPulseRing {
+  0%   { opacity: 0.4; r: 86px; }
+  100% { opacity: 0;   r: 110px; }
+}
+
+/* ── LED glow on active server units ── */
+.svh-led-on {
+  animation: svhLed 1.2s ease-in-out infinite;
+}
+@keyframes svhLed {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.35; }
+}
+
+/* ── Floating decorative icons ── */
+.svh-float { animation: svhFloat 3.2s ease-in-out infinite; }
+.svf1 { animation-delay: 0s;    }
+.svf2 { animation-delay: 1.1s;  }
+.svf3 { animation-delay: 2.2s;  }
+@keyframes svhFloat {
+  0%, 100% { transform: translate(0, 0);      opacity: 0.5; }
+  33%       { transform: translate(3px, -7px); opacity: 0.8; }
+  66%       { transform: translate(-3px, 4px); opacity: 0.6; }
+}
+
+/* ============================================================
+   STEPS — below the scene
+   ============================================================ */
+.svh-steps-wrap {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 0.25rem 0;
+  min-height: 52px;
+  justify-content: flex-start;
+}
+
+.svh-step {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  animation: svhStepIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes svhStepIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1);    }
+}
+
+.svh-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  padding-top: 4px;
+}
+
+.svh-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+}
+.svh-dot-active {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.55);
+}
+.svh-dot-done {
+  background: linear-gradient(135deg, #4ade80, #22c55e);
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.4);
+}
+
+/* spinner */
+.svh-spin {
+  width: 11px;
+  height: 11px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  display: inline-block;
+  animation: svhSpin 0.7s linear infinite;
+}
+@keyframes svhSpin { to { transform: rotate(360deg); } }
+
+/* pill */
+.svh-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  font-size: 0.83rem;
+  border: 1px solid transparent;
+  margin-bottom: 6px;
+  transition: all 0.3s;
+}
+.svh-pill-active {
+  background: rgba(99, 102, 241, 0.1);
+  border-color: rgba(99, 102, 241, 0.3);
+  color: #c9cad8;
+}
+.svh-pill-done {
+  background: rgba(74, 222, 128, 0.07);
+  border-color: rgba(74, 222, 128, 0.25);
+  color: #86efac;
+}
+
+.svh-step-icon { font-size: 0.95rem; }
+.svh-step-text { font-weight: 500; }
+
+/* ── Light theme ── */
+[data-theme="light"] .svh-pill-active {
+  background: rgba(99, 102, 241, 0.07);
+  border-color: rgba(99, 102, 241, 0.2);
+  color: #4338ca;
+}
+[data-theme="light"] .svh-pill-done {
+  background: rgba(22, 163, 74, 0.07);
+  border-color: rgba(22, 163, 74, 0.2);
+  color: #15803d;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .svh-root {
+    max-width: 100%;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .svh-pill { font-size: 0.78rem; padding: 0.4rem 0.8rem; }
+}

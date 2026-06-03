@@ -1,9 +1,11 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import { useTheme } from "../context/ThemeContext";
 import "./Navbar.css";
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { isDark, toggleTheme } = useTheme();
 
   const toggleMenu = () => {
     setMenuOpen(!menuOpen);
@@ -20,7 +22,7 @@ const Navbar = () => {
           {/* <div className="logo-icon">IT</div>
           <span>InoTexel.AI</span> */}
           <img
-            src="/images/logo (2).png"
+            src="/favicon.png"
             alt="InoTexel.AI Logo"
             className="logo-image"
           />
@@ -43,9 +45,9 @@ const Navbar = () => {
             </Link>
           </li>
           <li>
-            <Link to="/contact" onClick={closeMenu}>
+            <a href="/#contact" onClick={closeMenu}>
               Contact
-            </Link>
+            </a>
           </li>
           <li>
             <Link to="/careers" onClick={closeMenu}>
@@ -60,6 +62,21 @@ const Navbar = () => {
         </ul>
 
         <div className="right-nav">
+          {/* Theme toggle — commented out (dark mode only)
+          <button
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label="Toggle dark mode"
+            title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+          >
+            <span className="toggle-track">
+              <span className="toggle-thumb">
+                {isDark ? "🌙" : "☀️"}
+              </span>
+            </span>
+          </button>
+          */}
+
           <div
             className={`nav-burger ${menuOpen ? "active" : ""}`}
             onClick={toggleMenu}
@@ -68,9 +85,9 @@ const Navbar = () => {
             <span className="bar"></span>
           </div>
 
-          <Link to="/contact" className="nav-btn">
+          <a href="/#contact" className="nav-btn" onClick={closeMenu}>
             Get Started
-          </Link>
+          </a>
         </div>
       </div>
     </nav>

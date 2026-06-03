@@ -153,20 +153,24 @@
 
 }
 
-.life-image-wrapper h3{
-  margin: 1rem 0 ;
+.life-image-wrapper h3,
+.life-image-title {
+  margin: 1rem 0;
   font-size: 2.1rem;
+  color: #000;
 }
 
-.life-image-wrapper p{
-  margin: 1rem 0 ;
+.life-image-wrapper p,
+.life-image-description {
+  margin: 1rem 0;
   font-size: 1.2rem;
   color: #666;
   max-width: 90%;
 }
 
-.life-image{
+.life-visual {
   width: 100%;
+  margin-bottom: 0.5rem;
 }
 
 .gallery-item {
@@ -402,3 +406,35 @@
     width: 100%;
   }
 }
+
+/* ===== Dark Theme Overrides ===== */
+[data-theme="dark"] .careers-page { background: transparent; }
+[data-theme="dark"] .careers-hero { background: transparent; }
+[data-theme="dark"] .careers-hero h1 { color: var(--text-primary); }
+[data-theme="dark"] .careers-description { color: var(--text-secondary); }
+[data-theme="dark"] .perks-section { background: transparent; }
+[data-theme="dark"] .perks-container h2 { color: var(--text-primary); }
+[data-theme="dark"] .perk-card h3 { color: var(--text-primary); }
+[data-theme="dark"] .perk-card p { color: var(--text-secondary); }
+[data-theme="dark"] .life-section { background: rgba(255,255,255,0.015); border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06); }
+[data-theme="dark"] .life-container h2 { color: var(--text-primary); }
+[data-theme="dark"] .life-subtitle { color: var(--text-secondary); }
+[data-theme="dark"] .life-image-wrapper {
+  background: var(--card-bg-glass);
+  border: 1px solid var(--card-border);
+  box-shadow: none;
+}
+[data-theme="dark"] .life-image-wrapper h3,
+[data-theme="dark"] .life-image-title {
+  color: var(--text-primary);
+}
+[data-theme="dark"] .life-image-wrapper p,
+[data-theme="dark"] .life-image-description {
+  color: var(--text-secondary);
+}
+[data-theme="dark"] .positions-section { background: transparent; }
+[data-theme="dark"] .positions-container h2 { color: var(--text-primary); }
+[data-theme="dark"] .positions-subtitle { color: var(--text-secondary); }
+[data-theme="dark"] .position-header h3 { color: var(--text-primary); }
+[data-theme="dark"] .position-meta { color: var(--text-secondary); }
+[data-theme="dark"] .positions-cta p { color: var(--text-secondary); }

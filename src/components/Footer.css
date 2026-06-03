@@ -1,7 +1,8 @@
 .footer {
-  background: #f8f9fa;
+  background: var(--footer-bg);
   padding: 4rem 2rem 2rem;
-  margin-top: 4rem;
+  margin-top: 0;
+  transition: background-color 0.3s ease;
 }
 
 .footer-container {
@@ -25,8 +26,7 @@
 .footer-section h4 {
   font-size: 0.9rem;
   font-weight: 600;
-  /* margin-bottom: 1.5rem; */
-  color: #000;
+  color: var(--text-primary);
 }
 
 .footer-section ul {
@@ -38,7 +38,7 @@
 }
 
 .footer-section ul li a {
-  color: #666;
+  color: var(--text-secondary);
   text-decoration: none;
   font-size: 0.9rem;
   transition: color 0.3s;
@@ -58,7 +58,7 @@
 }
 
 .footer-desc {
-  color: #666;
+  color: var(--text-secondary);
   font-size: 0.9rem;
   line-height: 1.6;
   margin-bottom: 1.5rem;
@@ -74,12 +74,12 @@
   width: 35px;
   height: 35px;
   border-radius: 50%;
-  background: #e9ecef;
+  background: var(--card-bg-alt);
   display: flex;
   align-items: center;
   justify-content: center;
   text-decoration: none;
-  color: #333;
+  color: var(--text-primary);
   transition: all 0.3s;
 }
 

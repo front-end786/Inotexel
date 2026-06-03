@@ -1,0 +1,149 @@
+.cls-root {
+  width: 100%;
+  display: block;
+}
+
+.cls-scene {
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    rgba(99, 102, 241, 0.12) 0%,
+    rgba(15, 15, 26, 0.95) 45%,
+    rgba(10, 10, 15, 1) 100%
+  );
+  border: 1px solid rgba(99, 102, 241, 0.15);
+}
+
+[data-theme="light"] .cls-scene {
+  background: linear-gradient(
+    145deg,
+    #e0e7ff 0%,
+    #ede9fe 50%,
+    #f8f9fa 100%
+  );
+  border-color: rgba(99, 102, 241, 0.2);
+}
+
+.cls-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.cls-percent {
+  fill: #f1f1f5;
+}
+
+[data-theme="light"] .cls-percent {
+  fill: #1e293b;
+}
+
+/* Integration */
+.cls-hub-pulse {
+  animation: clsHubPulse 2.4s ease-in-out infinite;
+}
+@keyframes clsHubPulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.7; }
+}
+
+.cls-orbit {
+  animation: clsOrbit 18s linear infinite;
+  transform-origin: 250px 130px;
+}
+@keyframes clsOrbit {
+  to { transform: rotate(360deg); }
+}
+
+.cls-orbit-rev {
+  animation: clsOrbitRev 14s linear infinite;
+  transform-origin: 250px 130px;
+}
+@keyframes clsOrbitRev {
+  to { transform: rotate(-360deg); }
+}
+
+.cls-flow {
+  stroke-dasharray: 6 8;
+  animation: clsFlow 1.2s linear infinite;
+}
+@keyframes clsFlow {
+  to { stroke-dashoffset: -28; }
+}
+
+.cls-node-pulse {
+  animation: clsNodePulse 2s ease-in-out infinite;
+}
+.cls-node-pulse:nth-child(2) { animation-delay: 0.3s; }
+.cls-node-pulse:nth-child(3) { animation-delay: 0.6s; }
+.cls-node-pulse:nth-child(4) { animation-delay: 0.9s; }
+
+@keyframes clsNodePulse {
+  0%, 100% { opacity: 0.75; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+.cls-packet {
+  animation: clsPacket 2.5s ease-in-out infinite;
+}
+.cls-packet-2 { animation-delay: 0.8s; }
+.cls-packet-3 { animation-delay: 1.6s; }
+
+@keyframes clsPacket {
+  0% { opacity: 0; offset-distance: 0%; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { opacity: 0; offset-distance: 100%; }
+}
+
+/* Goals */
+.cls-ring-fill {
+  animation: clsRingFill 3s ease-in-out infinite;
+}
+@keyframes clsRingFill {
+  0%, 100% { stroke-dashoffset: 120; }
+  50% { stroke-dashoffset: 40; }
+}
+
+.cls-bar {
+  transform-origin: bottom center;
+  animation: clsBarGrow 2.4s ease-in-out infinite;
+}
+.cls-bar-1 { animation-delay: 0s; }
+.cls-bar-2 { animation-delay: 0.2s; }
+.cls-bar-3 { animation-delay: 0.4s; }
+.cls-bar-4 { animation-delay: 0.6s; }
+
+@keyframes clsBarGrow {
+  0%, 100% { transform: scaleY(0.55); opacity: 0.6; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+.cls-target-ring {
+  animation: clsTargetPulse 2.8s ease-in-out infinite;
+}
+.cls-target-ring-2 { animation-delay: 0.4s; }
+.cls-target-ring-3 { animation-delay: 0.8s; }
+
+@keyframes clsTargetPulse {
+  0%, 100% { opacity: 0.25; transform: scale(0.92); }
+  50% { opacity: 0.85; transform: scale(1); }
+}
+
+.cls-check {
+  animation: clsCheckPop 3s ease-in-out infinite;
+}
+.cls-check-2 { animation-delay: 1s; }
+.cls-check-3 { animation-delay: 2s; }
+
+@keyframes clsCheckPop {
+  0%, 70%, 100% { opacity: 0.2; transform: scale(0.8); }
+  78%, 88% { opacity: 1; transform: scale(1.1); }
+}
+
+.cls-milestone-line {
+  stroke-dasharray: 4 6;
+  animation: clsFlow 1.5s linear infinite;
+}

@@ -4,15 +4,356 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+/* ============================================================
+   GLOBAL REVEAL — Intersection Observer fade-up
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.75s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.reveal--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* stagger delays for child elements */
+.reveal:nth-child(2) { transition-delay: 0.1s; }
+.reveal:nth-child(3) { transition-delay: 0.2s; }
+.reveal:nth-child(4) { transition-delay: 0.3s; }
+.reveal:nth-child(5) { transition-delay: 0.4s; }
+.reveal:nth-child(6) { transition-delay: 0.5s; }
+
+
+/* ============================================================
+   LIGHT THEME (default)
+   ============================================================ */
+:root,
+[data-theme="light"] {
+  --bg-primary:      #ffffff;
+  --bg-secondary:    #f8f9fa;
+  --bg-hero:         linear-gradient(135deg, #e0e7ff 0%, #f3e8ff 100%);
+  --bg-dark-section: #1a1f3a;
+  --text-primary:    #000000;
+  --text-secondary:  #666666;
+  --text-muted:      #999999;
+  --card-bg:         #ffffff;
+  --card-bg-alt:     #f8f9fa;
+  --border-color:    #e0e0e0;
+  --navbar-bg:       rgba(135, 207, 235, 0.096);
+  --nav-link:        #333333;
+  --nav-btn-bg:      #000000;
+  --nav-btn-color:   #ffffff;
+  --footer-bg:       #f8f9fa;
+  --input-bg:        #ffffff;
+  --input-border:    #e0e0e0;
+  --shadow:          0 4px 20px rgba(0, 0, 0, 0.08);
+  --shadow-hover:    0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* ============================================================
+   DARK THEME — Premium Modern
+   ============================================================ */
+[data-theme="dark"] {
+  /* ── Backgrounds ── */
+  --bg-primary:      #0a0a0f;
+  --bg-secondary:    #0f0f1a;
+  --bg-hero:         linear-gradient(135deg, #0a0a0f 0%, #0f0f1a 100%);
+  --bg-dark-section: #060609;
+
+  /* ── Text ── */
+  --text-primary:    #f1f1f5;
+  --text-secondary:  #8b8fa8;
+  --text-muted:      #4a4d63;
+
+  /* ── Cards ── */
+  --card-bg:         #111118;
+  --card-bg-alt:     #16161f;
+  --card-border:     rgba(255, 255, 255, 0.07);
+  --card-bg-glass:   rgba(255, 255, 255, 0.03);
+
+  /* ── Borders & Shadows ── */
+  --border-color:    rgba(255, 255, 255, 0.07);
+  --shadow:          0 1px 0 rgba(255,255,255,0.05), 0 8px 32px rgba(0,0,0,0.5);
+  --shadow-hover:    0 1px 0 rgba(255,255,255,0.08), 0 24px 48px rgba(0,0,0,0.7);
+
+  /* ── Navbar ── */
+  --navbar-bg:       rgba(10, 10, 15, 0.75);
+  --nav-link:        #c9cad8;
+  --nav-btn-bg:      linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  --nav-btn-color:   #ffffff;
+
+  /* ── Footer ── */
+  --footer-bg:       #060609;
+
+  /* ── Inputs ── */
+  --input-bg:        #111118;
+  --input-border:    rgba(255, 255, 255, 0.08);
+
+  /* ── Accent colors ── */
+  --accent:          #6366f1;
+  --accent-2:        #8b5cf6;
+  --accent-3:        #ec4899;
+  --accent-glow:     rgba(99, 102, 241, 0.15);
+
+  /* ── THE MAIN GRADIENT — change here, updates everywhere ── */
+  --grad:            linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+  --grad-90:         linear-gradient(90deg,  #6366f1 0%, #8b5cf6 100%);
+  --grad-spin:       linear-gradient(270deg, #6366f1, #8b5cf6, #ec4899, #8b5cf6, #6366f1);
+  --grad-text-glow:  rgba(99, 102, 241, 0.2);
+}
+
+/* ============================================================
+   BASE BODY
+   ============================================================ */
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.4s ease, color 0.4s ease;
 }
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+/* ============================================================
+   DARK MODE — GLOBAL STYLES
+   ============================================================ */
+
+/* ── Background: deep space with soft glow orbs ── */
+[data-theme="dark"] body {
+  background-color: var(--bg-primary);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 20% -10%,  rgba(99, 102, 241, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 110%,  rgba(139, 92, 246, 0.10) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 30% at 50% 50%,   rgba(236, 72, 153, 0.04) 0%, transparent 50%);
+  background-attachment: fixed;
+}
+
+/* ── Navbar: glass pill ── */
+[data-theme="dark"] .navbar {
+  background: rgba(10, 10, 15, 0.72);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset, 0 8px 32px rgba(0,0,0,0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* ── Cards: glassmorphism base ── */
+[data-theme="dark"] .info-card,
+[data-theme="dark"] .contact-form-card,
+[data-theme="dark"] .perk-card,
+[data-theme="dark"] .position-card,
+[data-theme="dark"] .why-card,
+[data-theme="dark"] .management-card,
+[data-theme="dark"] .testimonial-alt-card,
+[data-theme="dark"] .timeline-content,
+[data-theme="dark"] .stat-card,
+[data-theme="dark"] .service-card {
+  position: relative;
+  background: var(--card-bg-glass);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  isolation: isolate;
+  transition: background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* ── Cards: animated gradient border layer (hidden by default) ── */
+[data-theme="dark"] .info-card::before,
+[data-theme="dark"] .contact-form-card::before,
+[data-theme="dark"] .perk-card::before,
+[data-theme="dark"] .position-card::before,
+[data-theme="dark"] .why-card::before,
+[data-theme="dark"] .management-card::before,
+[data-theme="dark"] .testimonial-alt-card::before,
+[data-theme="dark"] .timeline-content::before,
+[data-theme="dark"] .stat-card::before,
+[data-theme="dark"] .service-card::before {
+  content: '';
+  position: absolute;
+  inset: -0.5px;
+  border-radius: inherit;
+  background: var(--grad-spin);
+  background-size: 300% 300%;
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+/* ── Cards: inner fill so card bg stays visible ── */
+[data-theme="dark"] .info-card::after,
+[data-theme="dark"] .contact-form-card::after,
+[data-theme="dark"] .perk-card::after,
+[data-theme="dark"] .position-card::after,
+[data-theme="dark"] .why-card::after,
+[data-theme="dark"] .management-card::after,
+[data-theme="dark"] .testimonial-alt-card::after,
+[data-theme="dark"] .timeline-content::after,
+[data-theme="dark"] .stat-card::after,
+[data-theme="dark"] .service-card::after {
+  content: '';
+  position: absolute;
+  inset: 0.5px;
+  border-radius: inherit;
+  background: #111118;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ── Cards: hover — show animated gradient border ── */
+[data-theme="dark"] .info-card:hover::before,
+[data-theme="dark"] .contact-form-card:hover::before,
+[data-theme="dark"] .perk-card:hover::before,
+[data-theme="dark"] .position-card:hover::before,
+[data-theme="dark"] .why-card:hover::before,
+[data-theme="dark"] .management-card:hover::before,
+[data-theme="dark"] .testimonial-alt-card:hover::before,
+[data-theme="dark"] .timeline-content:hover::before,
+[data-theme="dark"] .stat-card:hover::before,
+[data-theme="dark"] .service-card:hover::before {
+  opacity: 1;
+  animation: gradientSpin 3s linear infinite;
+}
+
+[data-theme="dark"] .info-card:hover,
+[data-theme="dark"] .perk-card:hover,
+[data-theme="dark"] .position-card:hover,
+[data-theme="dark"] .why-card:hover,
+[data-theme="dark"] .management-card:hover,
+[data-theme="dark"] .timeline-content:hover,
+[data-theme="dark"] .service-card:hover {
+  border-color: transparent;
+  background: rgba(99, 102, 241, 0.04);
+  box-shadow: 0 0 32px rgba(99, 102, 241, 0.1), 0 20px 48px rgba(0, 0, 0, 0.5);
+}
+
+/* ── Accent text (h1 highlight, gradient-text) ── */
+[data-theme="dark"] .highlight,
+[data-theme="dark"] .gradient-text {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Section labels ── */
+[data-theme="dark"] .section-label,
+[data-theme="dark"] .hero-subtitle,
+[data-theme="dark"] .projects-subtitle,
+[data-theme="dark"] .careers-label {
+  background: var(--grad-90);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Primary filled buttons ── */
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] .submit-btn,
+[data-theme="dark"] .apply-btn,
+[data-theme="dark"] .cta-btn {
+  background: var(--grad);
+  border: none;
+  color: #fff;
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+
+[data-theme="dark"] .btn-primary:hover,
+[data-theme="dark"] .submit-btn:hover,
+[data-theme="dark"] .apply-btn:hover,
+[data-theme="dark"] .cta-btn:hover {
+  box-shadow: 0 0 32px rgba(99, 102, 241, 0.5);
+  transform: translateY(-2px);
+}
+
+/* ── Outline / ghost buttons — gradient border + white text ── */
+[data-theme="dark"] .btn-secondary,
+[data-theme="dark"] .btn-outline {
+  position: relative;
+  background: transparent;
+  color: #ffffff !important;
+  border: none !important;
+  z-index: 0;
+  isolation: isolate;
+}
+
+[data-theme="dark"] .btn-secondary::before,
+[data-theme="dark"] .btn-outline::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: var(--grad);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: -1;
+}
+
+[data-theme="dark"] .btn-secondary:hover,
+[data-theme="dark"] .btn-outline:hover {
+  background: rgba(99, 102, 241, 0.1) !important;
+  box-shadow: 0 0 24px var(--accent-glow);
+  transform: translateY(-2px);
+  color: #ffffff !important;
+}
+
+/* ── Dividers ── */
+[data-theme="dark"] .positions-cta {
+  border-top-color: var(--card-border);
+}
+
+/* ============================================================
+   ANIMATED GRADIENT BORDER — PILL
+   ============================================================ */
+@keyframes gradientSpin {
+  0%   { background-position: 0%   50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0%   50%; }
+}
+
+[data-theme="dark"] .pill-intro {
+  position: relative;
+  background: var(--bg-primary);
+  color: #c9cad8;
+  border: none !important;
+  z-index: 0;
+  isolation: isolate;
+}
+
+[data-theme="dark"] .pill-intro::before {
+  content: '';
+  position: absolute;
+  inset: -0.8px;
+  border-radius: inherit;
+  background: var(--grad-spin);
+  background-size: 300% 300%;
+  animation: gradientSpin 8s linear infinite;
+  z-index: -1;
+}
+
+[data-theme="dark"] .pill-intro::after {
+  content: '';
+  position: absolute;
+  inset: 0.8px;
+  border-radius: inherit;
+  background: var(--bg-primary);
+  z-index: -1;
+}
+
+[data-theme="dark"] .pill-intro:hover::before {
+  animation-play-state: paused;
 }

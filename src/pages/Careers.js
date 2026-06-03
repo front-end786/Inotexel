@@ -1,10 +1,12 @@
 import React from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import CareersLifeSVG from "../components/CareersLifeSVG";
+import useReveal from "../hooks/useReveal";
 import "./Careers.css";
-import { Link } from "react-router";
 
 const Careers = () => {
+  useReveal();
   return (
     <div className="careers-page">
       <Navbar />
@@ -28,7 +30,7 @@ const Careers = () => {
         </div>
       </section>
 
-      <section className="perks-section">
+      <section className="perks-section reveal">
         <div className="perks-container">
           <p className="section-label">OUR BENEFITS</p>
           <h2>Perks that power your potential</h2>
@@ -66,7 +68,7 @@ const Careers = () => {
         </div>
       </section>
 
-      <section className="life-section">
+      <section className="life-section reveal">
         <div className="life-container">
           <h2>Life at InoTexel</h2>
           <p className="life-subtitle">
@@ -76,11 +78,9 @@ const Careers = () => {
 
           <div className="life-gallery">
             <div className="life-image-wrapper">
-              <img
-                src="/images/Integration ecosystem.png"
-                alt="Team Collaboration"
-                className="life-image"
-              />
+              <div className="life-visual">
+                <CareersLifeSVG variant="integration" />
+              </div>
               <h3 className="life-image-title">Integration ecosystem</h3>
               <p className="life-image-description">
                 Enhance your productivity by connecting with your favorite
@@ -88,11 +88,9 @@ const Careers = () => {
               </p>
             </div>
             <div className="life-image-wrapper">
-              <img
-                src="/images/Goal setting and tracking.png"
-                alt="Company Retreat"
-                className="life-image"
-              />
+              <div className="life-visual">
+                <CareersLifeSVG variant="goals" />
+              </div>
               <h3 className="life-image-title">Goal setting and tracking</h3>
               <p className="life-image-description">
                 Set ambitious goals and track your progress with our intuitive
@@ -103,7 +101,7 @@ const Careers = () => {
         </div>
       </section>
 
-      <section className="positions-section">
+      <section className="positions-section reveal">
         <div className="positions-container">
           <h2>Open Positions</h2>
           <p className="positions-subtitle">Join our growing team</p>

@@ -1,13 +1,12 @@
 import React from 'react';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
+import useReveal from '../hooks/useReveal';
 import './Contact.css';
 
 const Contact = () => {
+  useReveal();
   return (
-    <div className="contact-page">
-      <Navbar />
-      <div className="contact-hero">
+    <section className="contact-section" id="contact">
+      <div className="contact-hero reveal">
         <div className="contact-content">
           <p className="contact-subtitle">Contact us anytime</p>
           <h1>Let's start a <span className="highlight">conversation.</span></h1>
@@ -18,25 +17,40 @@ const Contact = () => {
 
           <div className="contact-info-cards">
             <div className="info-card">
-              <div className="icon-wrapper email-icon">✉</div>
+              <div className="icon-wrapper email-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </div>
               <h3>Email Us</h3>
-              <p>hello@inotexel.com</p>
-              <p>support@inotexel.com</p>
+              <p>hr@inotexel.com</p>
             </div>
 
             <div className="info-card">
-              <div className="icon-wrapper location-icon">📍</div>
+              <div className="icon-wrapper location-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </div>
               <h3>Visit HQ</h3>
-              <p>1200 Tech Boulevard</p>
-              <p>San Francisco, CA 94103</p>
+              <p>DHA Phase 4</p>
+              <p>Lahore, Pakistan</p>
             </div>
           </div>
 
-          <div className="map-container">
-            <div className="map-placeholder">
-              <div className="map-marker">📍</div>
-              <p className="map-credit">inoTexel HQ</p>
-            </div>
+          <div className="map-container" style={{ height: '300px' }}>
+            <iframe 
+              title="InoTexel Location"
+              width="100%" 
+              height="100%" 
+              style={{ border: 0 }} 
+              loading="lazy" 
+              allowFullScreen 
+              referrerPolicy="no-referrer-when-downgrade" 
+              src="https://maps.google.com/maps?width=100%25&amp;height=600&amp;hl=en&amp;q=Inotexel,%20Lahore+(InoTexel)&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=B&amp;output=embed">
+            </iframe>
           </div>
         </div>
 
@@ -84,8 +98,7 @@ const Contact = () => {
           </div>
         </div>
       </div>
-      <Footer />
-    </div>
+    </section>
   );
 };
 

@@ -1,9 +1,39 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import useReveal from "../hooks/useReveal";
+import useProjectScrollReveal from "../hooks/useProjectScrollReveal";
 import "./Projects.css";
 
+const projectsData = [
+  {
+    title: "Deep Thought AI",
+    description:
+      "Deep Thought AI is a revolutionary multi-agent chatbot platform that leverages cutting-edge AI technologies to create intelligent and engaging conversations.",
+    image: "/images/deepthughtai.png",
+    tags: ["AI", "Multi-Agent", "Chat"],
+  },
+  {
+    title: "Defizer Ai SaaS",
+    description:
+      "Defizer Ai SaaS is a powerful AI-driven software-as-a-service platform that provides businesses with advanced analytics and automation tools to optimize their operations and drive growth.",
+    image: "/images/defizer.png",
+    tags: ["SaaS", "Analytics", "Automation"],
+  },
+  {
+    title: "IQ Prompt AI",
+    description:
+      "IQ Prompt AI is an innovative platform that harnesses the power of artificial intelligence to provide users with intelligent prompt engineering and natural language processing capabilities.",
+    image: "/images/iq-prompt.png",
+    tags: ["NLP", "Prompts", "AI Tools"],
+  },
+];
+
 const Projects = () => {
+  useReveal();
+  const { scrollRef, activeIndex, scrollToProject } = useProjectScrollReveal();
+
   return (
     <div className="projects-page">
       <Navbar />
@@ -21,75 +51,101 @@ const Projects = () => {
           </p>
 
           <div className="project-filters">
-            <button className="filter-btn active">All Work</button>
-            <button className="filter-btn">AI & ML</button>
-            <button className="filter-btn">Web Apps</button>
-            <button className="filter-btn">Mobile</button>
-            <button className="filter-btn">Design Systems</button>
+            <button type="button" className="filter-btn active">
+              All Work
+            </button>
+            <button type="button" className="filter-btn">
+              AI & ML
+            </button>
+            <button type="button" className="filter-btn">
+              Web Apps
+            </button>
+            <button type="button" className="filter-btn">
+              Mobile
+            </button>
+            <button type="button" className="filter-btn">
+              Design Systems
+            </button>
           </div>
         </div>
       </section>
 
       <section className="projects-grid-section">
-        <div className="projects-container">
-          <div className="project-card large">
-            <div className="project-card-large-buttons">
-              <button className="card-btn">View Case Study</button>
-              <button className="card-btn">Visit Site</button>
-            </div>
-            <h3>Nexus Analytics</h3>
-            <p>
-              A powerful real-time analytics platform that empowers millions of
-              data cubes in real-time for enterprise decision making.
-            </p>
-          </div>
+        <div className="projects-section-header reveal">
+          <p className="projects-section-label">PORTFOLIO</p>
+          <h2>Our Success Stories</h2>
+          <p className="projects-section-desc">
+            Scroll through each build — every project animates in as it enters
+            your view.
+          </p>
+        </div>
 
-          <div className="project-card finflow">
-            <div className="project-info ">
-              <h3>FinFlow Wallet</h3>
-              <p>Digital wallet solution</p>
-            </div>
-          </div>
+        <nav className="projects-scroll-nav" aria-label="Project navigation">
+          {projectsData.map((project, index) => (
+            <button
+              key={project.title}
+              type="button"
+              className={`projects-scroll-nav__dot ${
+                activeIndex === index ? "is-active" : ""
+              }`}
+              aria-label={`Go to ${project.title}`}
+              aria-current={activeIndex === index ? "true" : undefined}
+              onClick={() => scrollToProject(index)}
+            >
+              <span className="projects-scroll-nav__label">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+            </button>
+          ))}
+        </nav>
 
-          <div className="project-card dark-phone">
-            <div className="project-info">
-              <img
-                src="./images/finger-print.png"
-                alt="finger-print"
-                className="finger-print"
-              />
-              <h3>Secure ID</h3>
-              <p>Biometric authentication SDK for mobile applications</p>
-            </div>
-          </div>
+        <div className="projects-scroll" ref={scrollRef}>
+          {projectsData.map((project, index) => (
+            <article
+              key={project.title}
+              className={`project-panel ${
+                index % 2 === 1 ? "project-panel--flip" : ""
+              }`}
+              data-index={index}
+            >
+              <div className="project-panel__inner">
+                <div className="project-panel__media">
+                  <div className="project-panel__glow" aria-hidden="true" />
+                  <div className="project-panel__frame">
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
 
-          <div className="project-card medium">
-            <div className="project-info">
-              <h3>Retro Future</h3>
-              <p>Vintage-inspired music player with modern features</p>
-            </div>
-          </div>
+                <div className="project-panel__copy">
+                  <span className="project-panel__index" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <p className="project-panel__tags">
+                    {project.tags.join(" · ")}
+                  </p>
+                  <h3 className="project-panel__title">{project.title}</h3>
+                  <p className="project-panel__desc">{project.description}</p>
+                  <div className="project-panel__line" aria-hidden="true" />
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
-      <section className="project-cta">
+      <section className="project-cta reveal">
         <div className="project-cta-content">
           <h2>Your Project Here?</h2>
           <p>Let's work together on something amazing</p>
-          <button className="cta-btn">Contact Us</button>
+          <Link to="/contact" className="cta-btn">
+            Contact Us
+          </Link>
         </div>
       </section>
-
-      {/* <section className="trusted-section">
-        <p className="trusted-label">TRUSTED BY INDUSTRY LEADERS</p>
-        <div className="trusted-logos">
-          <div className="logo-item">AWS</div>
-          <div className="logo-item">Google</div>
-          <div className="logo-item">Airbnb</div>
-          <div className="logo-item">Stripe</div>
-          <div className="logo-item">Spotify</div>
-        </div>
-      </section> */}
 
       <Footer />
     </div>
