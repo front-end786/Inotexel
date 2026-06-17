@@ -41,6 +41,10 @@
 }
 
 .btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
   padding: 1rem 2.5rem;
   border-radius: 12px;
   font-size: 1rem;

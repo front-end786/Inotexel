@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import useScrollToContact from "../hooks/useScrollToContact";
@@ -24,7 +25,9 @@ const HomeAlt = () => {
             <button type="button" className="btn-primary" onClick={scrollToContact}>
               Get Started
             </button>
-            <button className="btn-outline">Explore</button>
+            <Link to="/services" className="btn-outline">
+              Explore
+            </Link>
           </div>
         </div>
       </section>

@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import ServicesHeroSVG from "../components/ServicesHeroSVG";
@@ -25,7 +26,9 @@ const Services = () => {
             <button type="button" className="btn-primary" onClick={scrollToContact}>
               Get Started
             </button>
-            <button className="btn-secondary">Learn More</button>
+            <Link to="/home-alt" className="btn-secondary">
+              Learn More
+            </Link>
           </div>
         </div>
 
