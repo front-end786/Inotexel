@@ -37,14 +37,21 @@
   margin-bottom: 0.8rem;
 }
 
-.footer-section ul li a {
+.footer-section ul li a,
+.footer-link-btn {
   color: var(--text-secondary);
   text-decoration: none;
   font-size: 0.9rem;
   transition: color 0.3s;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
 }
 
-.footer-section ul li a:hover {
+.footer-section ul li a:hover,
+.footer-link-btn:hover {
   color: #667eea;
 }
 

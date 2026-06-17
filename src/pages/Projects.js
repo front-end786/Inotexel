@@ -1,37 +1,36 @@
 import React from "react";
-import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import useReveal from "../hooks/useReveal";
 import useProjectScrollReveal from "../hooks/useProjectScrollReveal";
+import useScrollToContact from "../hooks/useScrollToContact";
 import "./Projects.css";
 
 const projectsData = [
   {
     title: "Deep Thought AI",
     description:
-      "Deep Thought AI is a revolutionary multi-agent chatbot platform that leverages cutting-edge AI technologies to create intelligent and engaging conversations.",
+      "Deep Thought AI is a revolutionary multi-agent chatbot platform that uses cutting-edge technology to create intelligent, engaging conversations.",
     image: "/images/deepthughtai.png",
     tags: ["AI", "Multi-Agent", "Chat"],
   },
   {
-    title: "Defizer Ai SaaS",
+    title: "Defizer AI SaaS",
     description:
-      "Defizer Ai SaaS is a powerful AI-driven software-as-a-service platform that provides businesses with advanced analytics and automation tools to optimize their operations and drive growth.",
-    image: "/images/defizer.png",
-    tags: ["SaaS", "Analytics", "Automation"],
-  },
-  {
-    title: "IQ Prompt AI",
-    description:
-      "IQ Prompt AI is an innovative platform that harnesses the power of artificial intelligence to provide users with intelligent prompt engineering and natural language processing capabilities.",
+    "Defizer AI SaaS is a powerful AI-driven software-as-a-service platform that provides businesses with advanced analytics and automation tools to optimize operations and drive growth.",
     image: "/images/iq-prompt.png",
+    tags: ["SaaS", "Analytics", "Automation"],
+    },
+    {
+      title: "IQ Prompt AI",
+      description:
+      "IQ Prompt AI is an innovative platform that harnesses artificial intelligence to deliver intelligent prompt engineering and natural language processing capabilities.",
+      image: "/images/defizer.png",
     tags: ["NLP", "Prompts", "AI Tools"],
   },
 ];
 
 const Projects = () => {
-  useReveal();
+  const scrollToContact = useScrollToContact();
   const { scrollRef, activeIndex, scrollToProject } = useProjectScrollReveal();
 
   return (
@@ -40,7 +39,7 @@ const Projects = () => {
 
       <section className="projects-hero">
         <div className="projects-hero-content">
-          <p className="projects-subtitle">BOOSTING OUR PROJECTS</p>
+          <p className="projects-subtitle">SHOWCASING OUR WORK</p>
           <h1>
             Our Work Speaks <span className="highlight">Louder Than Code</span>
           </h1>
@@ -139,11 +138,11 @@ const Projects = () => {
 
       <section className="project-cta reveal">
         <div className="project-cta-content">
-          <h2>Your Project Here?</h2>
-          <p>Let's work together on something amazing</p>
-          <Link to="/contact" className="cta-btn">
+          <h2>Want Your Project Featured Here?</h2>
+          <p>Let's work together on something amazing.</p>
+          <button type="button" className="cta-btn" onClick={scrollToContact}>
             Contact Us
-          </Link>
+          </button>
         </div>
       </section>
 

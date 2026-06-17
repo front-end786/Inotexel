@@ -2,11 +2,9 @@ import React from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import CareersLifeSVG from "../components/CareersLifeSVG";
-import useReveal from "../hooks/useReveal";
 import "./Careers.css";
 
 const Careers = () => {
-  useReveal();
   return (
     <div className="careers-page">
       <Navbar />
@@ -16,7 +14,7 @@ const Careers = () => {
           <p className="careers-label">IT'S AN EXCITING TIME TO BE HERE</p>
           <h1>
             Join the future of{" "}
-            <span className="highlight">Innovation & Texture</span>
+            <span className="highlight">Innovation & Technology</span>
           </h1>
           <p className="careers-description">
             We're building the next generation of SaaS tools for creators,
@@ -51,7 +49,7 @@ const Careers = () => {
               <h3>Holistic Health</h3>
               <p>
                 Comprehensive health, dental, and vision coverage for you and
-                your family. Plus mental health support and wellness stipends.
+                your family, plus mental health support and wellness stipends.
               </p>
             </div>
 
@@ -81,17 +79,17 @@ const Careers = () => {
               <div className="life-visual">
                 <CareersLifeSVG variant="integration" />
               </div>
-              <h3 className="life-image-title">Integration ecosystem</h3>
+              <h3 className="life-image-title">Integration Ecosystem</h3>
               <p className="life-image-description">
-                Enhance your productivity by connecting with your favorite
-                tools, keeping all your essentials in one place.
+                Enhance your productivity by connecting your favorite tools and
+                keeping all your essentials in one place.
               </p>
             </div>
             <div className="life-image-wrapper">
               <div className="life-visual">
                 <CareersLifeSVG variant="goals" />
               </div>
-              <h3 className="life-image-title">Goal setting and tracking</h3>
+              <h3 className="life-image-title">Goal Setting and Tracking</h3>
               <p className="life-image-description">
                 Set ambitious goals and track your progress with our intuitive
                 tools designed to help you succeed.

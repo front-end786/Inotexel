@@ -1,18 +1,18 @@
-import React from 'react';
-import useReveal from '../hooks/useReveal';
+import React, { useState } from 'react';
+import ContactTopicSelect from '../components/ContactTopicSelect';
 import './Contact.css';
 
 const Contact = () => {
-  useReveal();
+  const [topic, setTopic] = useState('Product Support');
   return (
     <section className="contact-section" id="contact">
       <div className="contact-hero reveal">
         <div className="contact-content">
-          <p className="contact-subtitle">Contact us anytime</p>
-          <h1>Let's start a <span className="highlight">conversation.</span></h1>
+          <p className="contact-subtitle">Contact Us Anytime</p>
+          <h1>Let's Start a <span className="highlight">Conversation.</span></h1>
           <p className="contact-description">
-            Have a project in mind or just want to explore our platform features? 
-            Our team is ready to help you streamline your workflow today.
+            Have a project in mind or want to explore how we can help? Our team
+            is ready to assist you and streamline your workflow today.
           </p>
 
           <div className="contact-info-cards">
@@ -77,13 +77,8 @@ const Contact = () => {
               </div>
 
               <div className="form-group">
-                <label>Topic</label>
-                <select>
-                  <option>Product Support</option>
-                  <option>Sales Inquiry</option>
-                  <option>Partnership</option>
-                  <option>Other</option>
-                </select>
+                <label htmlFor="contact-topic">Topic</label>
+                <ContactTopicSelect value={topic} onChange={setTopic} />
               </div>
 
               <div className="form-group">

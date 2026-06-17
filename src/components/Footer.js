@@ -1,8 +1,11 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import useScrollToContact from "../hooks/useScrollToContact";
 import "./Footer.css";
 
 const Footer = () => {
+  const scrollToContact = useScrollToContact();
+
   return (
     <footer className="footer">
       <div className="footer-container">
@@ -11,8 +14,8 @@ const Footer = () => {
             <img src="/images/logo (2).png" alt="InoTexel Logo" />
           </div>
           <p className="footer-desc">
-            Effortlessly turn your ideas into a fully functional, responsive,
-            no-code SaaS website.
+            We turn ambitious ideas into intelligent digital products—from AI
+            and SaaS to web and mobile solutions built for scale.
           </p>
           {/* <div className="social-links">
             <a href="#" aria-label="Twitter">
@@ -76,7 +79,9 @@ const Footer = () => {
               <Link to="/">Press</Link>
             </li>
             <li>
-              <Link to="/contact">Contact</Link>
+              <button type="button" className="footer-link-btn" onClick={scrollToContact}>
+                Contact
+              </button>
             </li>
           </ul>
         </div>

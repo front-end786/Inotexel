@@ -3,13 +3,11 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import AIHeroSVG from "../components/AIHeroSVG";
 import Contact from "./Contact";
-import useReveal from "../hooks/useReveal";
+import useScrollToContact from "../hooks/useScrollToContact";
 import "./Home.css";
 import { Link, useLocation } from "react-router-dom";
 
 const Home = () => {
-  useReveal();
-
   /* ── Rotating hero phrases ── */
   const phrases = [
     "Transforming Ideas into",
@@ -24,18 +22,19 @@ const Home = () => {
   const [counts, setCounts] = useState({ c500: 0, c35: 0, c100: 0 });
   const [dividerVisible, setDivider] = useState(false);
   const location = useLocation();
+  const scrollToContact = useScrollToContact();
 
-  /* ── Hash scroll handling ── */
   useEffect(() => {
-    if (location.hash === "#contact") {
-      setTimeout(() => {
-        const el = document.getElementById("contact");
-        if (el) el.scrollIntoView({ behavior: "smooth" });
-      }, 100);
-    } else if (!location.hash) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-  }, [location]);
+    if (location.hash !== "#contact") return undefined;
+
+    const scrollToForm = () => {
+      const el = document.getElementById("contact");
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    };
+
+    const timer = setTimeout(scrollToForm, 200);
+    return () => clearTimeout(timer);
+  }, [location.pathname, location.hash]);
 
   /* ── smooth counter helper ── */
   const animateCount = (to, duration, key) => {
@@ -101,18 +100,18 @@ const Home = () => {
               </span>
             </h1>
             <p className="hero-description">
-              Celebrate the joy of accomplishment with an app designed to track
-              your progress, motivate your efforts, and celebrate your
-              successes.
+              We design and build intelligent digital products—from AI-powered
+              platforms to scalable web and mobile applications that help
+              businesses grow.
             </p>
             <div className="hero-buttons">
               <Link to="/services">
                 {" "}
                 <button className="btn-primary">Explore Services</button>
               </Link>
-              <a href="#contact">
-                <button className="btn-secondary">Contact Us</button>
-              </a>
+              <button type="button" className="btn-secondary" onClick={scrollToContact}>
+                Contact Us
+              </button>
             </div>
           </div>
 
@@ -125,11 +124,11 @@ const Home = () => {
       <section className="growth-section reveal">
         <p className="pill-intro">Boost your productivity</p>
         <div className="growth-content">
-          <h2>A more effective way to track progress</h2>
+          <h2>A smarter way to build and scale</h2>
           <p>
-            Effortlessly turn your ideas into a fully functional, responsive,
-            no-code SaaS website in just minutes with the set of free components
-            for Framer.
+            We deliver end-to-end software solutions tailored to your goals—
+            combining strategy, design, and engineering to bring your vision to
+            life.
           </p>
         </div>
       </section>
@@ -189,7 +188,7 @@ const Home = () => {
       <section className="stats-section" ref={statsRef}>
         <div className="stats-inner">
           <div className="stats-left">
-            <h2 className="stats-label">Vision of InoTexel</h2>
+            <h2 className="stats-label">The InoTexel Vision</h2>
           </div>
           <div className="stats-right">
             <p className="stats-description">
@@ -200,21 +199,21 @@ const Home = () => {
             </p>
             <div className="stats-grid">
               <div className="stat-item">
-                <h3>{counts.c500}<span className="stat-suffix">+</span></h3>
+                <h3>{counts.c100}<span className="stat-suffix">+</span></h3>
                 <p>Enterprise clients</p>
               </div>
               <div className="stat-item">
                 <h3>{counts.c35}</h3>
-                <p>Global data centers</p>
+                <p>Our Success Projects</p>
               </div>
               <div className="stat-item">
                 <h3>24/7</h3>
                 <p>Customer support</p>
               </div>
-              <div className="stat-item">
+              {/* <div className="stat-item">
                 <h3>{counts.c100}<span className="stat-suffix">M+</span></h3>
                 <p>API requests daily</p>
-              </div>
+              </div> */}
             </div>
           </div>
         </div>
@@ -229,15 +228,15 @@ const Home = () => {
             through technology.
           </p>
           <div className="cta-buttons">
-            <Link to="/contact">
-              <button className="btn-primary">Schedule Project</button>
-            </Link>
+            <button type="button" className="btn-primary" onClick={scrollToContact}>
+              Schedule Project
+            </button>
             <Link to="/projects">
               <button className="btn-secondary">View Projects</button>
             </Link>
           </div>
           <p className="cta-note">
-            No credit card required • Free 14-day trial
+            Free consultation • No commitment required
           </p>
         </div>
       </section>

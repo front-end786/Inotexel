@@ -2,11 +2,11 @@ import React from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import ServicesHeroSVG from "../components/ServicesHeroSVG";
-import useReveal from "../hooks/useReveal";
+import useScrollToContact from "../hooks/useScrollToContact";
 import "./Services.css";
 
 const Services = () => {
-  useReveal();
+  const scrollToContact = useScrollToContact();
   return (
     <div className="services-page">
       <Navbar />
@@ -22,7 +22,9 @@ const Services = () => {
             world-class digital products.
           </p>
           <div className="hero-buttons">
-            <button className="btn-primary">Get Started</button>
+            <button type="button" className="btn-primary" onClick={scrollToContact}>
+              Get Started
+            </button>
             <button className="btn-secondary">Learn More</button>
           </div>
         </div>
@@ -38,8 +40,8 @@ const Services = () => {
             Comprehensive <span className="highlight">Tech Solutions</span>
           </h2>
           <p className="section-subtitle">
-            Identify your goals and challenges, and we'll provide the tools and
-            services designed for the modern enterprise.
+            Share your goals and challenges with us, and we'll provide the tools
+            and services your modern enterprise needs.
           </p>
 
           <div className="services-cards">
@@ -49,8 +51,8 @@ const Services = () => {
               </div>
               <h3>Mobile Applications</h3>
               <p>
-                We build mobile apps that don't crash, lag, or make users rage-
-                quit. iOS or Android? Both? Doesn't matter.
+                We build mobile apps that don't crash, lag, or frustrate users.
+                iOS, Android, or both—we've got you covered.
               </p>
             </div>
 
@@ -58,10 +60,10 @@ const Services = () => {
               <div className="service-icon">
                 <img src="/images/web app.png" alt="Web Icon" />
               </div>
-              <h3>Web Application</h3>
+              <h3>Web Applications</h3>
               <p>
-                We design and develop fast, beautiful, and bulletproof web apps
-                that actually work (and don't crash on demo day).
+                We design and develop fast, reliable web applications that look
+                great and perform flawlessly—even on demo day.
               </p>
             </div>
 
@@ -71,8 +73,8 @@ const Services = () => {
               </div>
               <h3>UI/UX Design</h3>
               <p>
-                We help you sprinkle AI on your product - the useful kind, not
-                the "ask me anything and I'll hallucinate" kind.
+                We craft intuitive interfaces and seamless user experiences
+                that make your product enjoyable and easy to use.
               </p>
             </div>
 
@@ -80,10 +82,10 @@ const Services = () => {
               <div className="service-icon">
                 <img src="/images/AI SAAS PRODUCTS.png" alt="AI SAAS PRODUCT" />
               </div>
-              <h3>AI-SaaS Products</h3>
+              <h3>AI SaaS Products</h3>
               <p>
-                We design and develop fast, beautiful, and bulletproof web apps
-                that actually work (and don't crash on demo day).
+                We build scalable, AI-powered SaaS products that automate
+                workflows, surface insights, and grow with your business.
               </p>
             </div>
 
@@ -93,8 +95,8 @@ const Services = () => {
               </div>
               <h3>AI Development</h3>
               <p>
-                We design and develop fast, beautiful, and bulletproof web apps
-                that actually work (and don't crash on demo day).
+                From custom models to intelligent integrations, we develop AI
+                solutions tailored to your product and industry.
               </p>
             </div>
 
@@ -102,10 +104,11 @@ const Services = () => {
               <div className="service-icon">
                 <img src="/images/automations.png" alt="Automation Icon" />
               </div>
-              <h3>Clude Automation</h3>
+              <h3>Claude Automation</h3>
               <p>
-                We automate your workflows so you can scale without hiring 10
-                more people. Custom-built and done-for-you for profits.
+                We automate your workflows so you can scale without adding
+                headcount. Custom-built, done-for-you solutions that drive
+                measurable results.
               </p>
             </div>
 
@@ -116,7 +119,7 @@ const Services = () => {
                   alt="Blockchain Icon"
                 />
               </div>
-              <h3>BlockChain & WEB3</h3>
+              <h3>Blockchain & Web3</h3>
               <p>
                 Decentralized applications and smart contracts. Build the future
                 of finance, gaming, and digital ownership.
@@ -129,8 +132,8 @@ const Services = () => {
               </div>
               <h3>AI/ML Solutions</h3>
               <p>
-                We help you sprinkle AI on your product - the useful kind, not
-                the "ask me anything and I'll hallucinate" kind.
+                We help you add practical AI to your product—the useful kind,
+                not the "ask me anything and I'll hallucinate" kind.
               </p>
             </div>
           </div>
@@ -213,11 +216,13 @@ const Services = () => {
             through technology.
           </p>
           <div className="cta-buttons">
-            <button className="btn-primary">Schedule Consultation</button>
+            <button type="button" className="btn-primary" onClick={scrollToContact}>
+              Schedule Consultation
+            </button>
             <button className="btn-secondary">View Pricing</button>
           </div>
           <p className="cta-note">
-            No credit card required • Free 14-day trial
+            Free consultation • No commitment required
           </p>
         </div>
       </section>

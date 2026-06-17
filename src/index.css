@@ -220,13 +220,19 @@ code {
 [data-theme="dark"] .management-card:hover::before,
 [data-theme="dark"] .testimonial-alt-card:hover::before,
 [data-theme="dark"] .timeline-content:hover::before,
-[data-theme="dark"] .stat-card:hover::before,
-[data-theme="dark"] .service-card:hover::before {
+[data-theme="dark"] .stat-card:hover::before {
   opacity: 1;
   animation: gradientSpin 3s linear infinite;
 }
 
+/* service-card: static gradient border on hover — no spin (prevents edge jitter) */
+[data-theme="dark"] .service-card:hover::before {
+  opacity: 1;
+  animation: none;
+}
+
 [data-theme="dark"] .info-card:hover,
+[data-theme="dark"] .contact-form-card:hover,
 [data-theme="dark"] .perk-card:hover,
 [data-theme="dark"] .position-card:hover,
 [data-theme="dark"] .why-card:hover,
@@ -236,6 +242,7 @@ code {
   border-color: transparent;
   background: rgba(99, 102, 241, 0.04);
   box-shadow: 0 0 32px rgba(99, 102, 241, 0.1), 0 20px 48px rgba(0, 0, 0, 0.5);
+  transform: none;
 }
 
 /* ── Accent text (h1 highlight, gradient-text) ── */

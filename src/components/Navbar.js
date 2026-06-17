@@ -1,9 +1,11 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import useScrollToContact from "../hooks/useScrollToContact";
 import "./Navbar.css";
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const scrollToContact = useScrollToContact();
 
   const toggleMenu = () => {
     setMenuOpen(!menuOpen);
@@ -11,6 +13,11 @@ const Navbar = () => {
 
   const closeMenu = () => {
     setMenuOpen(false);
+  };
+
+  const handleContactClick = (e) => {
+    closeMenu();
+    scrollToContact(e);
   };
 
   return (
@@ -43,7 +50,7 @@ const Navbar = () => {
             </Link>
           </li>
           <li>
-            <a href="/#contact" onClick={closeMenu}>
+            <a href="/#contact" onClick={handleContactClick}>
               Contact
             </a>
           </li>
@@ -83,7 +90,7 @@ const Navbar = () => {
             <span className="bar"></span>
           </div>
 
-          <a href="/#contact" className="nav-btn" onClick={closeMenu}>
+          <a href="/#contact" className="nav-btn" onClick={handleContactClick}>
             Get Started
           </a>
         </div>

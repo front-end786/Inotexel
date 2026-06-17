@@ -1,11 +1,11 @@
 import React from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import useReveal from "../hooks/useReveal";
+import useScrollToContact from "../hooks/useScrollToContact";
 import "./HomeAlt.css";
 
 const HomeAlt = () => {
-  useReveal();
+  const scrollToContact = useScrollToContact();
   return (
     <div className="home-alt-page">
       <Navbar />
@@ -21,7 +21,9 @@ const HomeAlt = () => {
             cloud infrastructure, and cutting-edge web solutions.
           </p>
           <div className="hero-alt-buttons">
-            <button className="btn-primary">Get In</button>
+            <button type="button" className="btn-primary" onClick={scrollToContact}>
+              Get Started
+            </button>
             <button className="btn-outline">Explore</button>
           </div>
         </div>
@@ -32,7 +34,7 @@ const HomeAlt = () => {
         <div className="features-alt-container">
           <div className="feature-alt-card">
             <div className="feature-alt-icon">📊</div>
-            <h3>Progress visualization</h3>
+            <h3>Progress Visualization</h3>
             <p>
               Track your project milestones with intuitive dashboards and
               real-time updates that keep everyone aligned.
@@ -41,7 +43,7 @@ const HomeAlt = () => {
 
           <div className="feature-alt-card">
             <div className="feature-alt-icon">🔄</div>
-            <h3>Seamless sync & sharing</h3>
+            <h3>Seamless Sync & Sharing</h3>
             <p>
               Collaborate effortlessly with automatic syncing across all devices
               and instant sharing capabilities.
@@ -50,7 +52,7 @@ const HomeAlt = () => {
 
           <div className="feature-alt-card">
             <div className="feature-alt-icon">📱</div>
-            <h3>Works on all your devices</h3>
+            <h3>Works on All Your Devices</h3>
             <p>
               Access your projects anywhere, anytime. Fully responsive design
               works perfectly on desktop, tablet, and mobile.
@@ -59,7 +61,7 @@ const HomeAlt = () => {
 
           <div className="feature-alt-card">
             <div className="feature-alt-icon">🔔</div>
-            <h3>Real-time notifications</h3>
+            <h3>Real-Time Notifications</h3>
             <p>
               Stay informed with instant notifications about project updates,
               deadlines, and team activities.
@@ -99,7 +101,7 @@ const HomeAlt = () => {
 
       <section className="testimonials-alt-section reveal">
         <div className="testimonials-alt-container">
-          <h2>What our users say</h2>
+          <h2>What Our Clients Say</h2>
 
           <div className="testimonials-alt-grid">
             <div className="testimonial-alt-card">
